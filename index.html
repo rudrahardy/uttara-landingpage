@@ -1255,7 +1255,7 @@
           iframe.className = 'absolute inset-0 h-full w-full border-0';
           slide.innerHTML = '';
           slide.appendChild(iframe);
-          pauseBackgroundAudio?.();
+          pauseBackgroundAudio();
         });
       });
     }
@@ -1275,11 +1275,12 @@
       newsletterForm.reset();
     });
 
-    // 4. Floating Backsound Player (Fade-in volume lembut)
+    // 4. Floating Backsound Player (Smart Autoplay + Fade-in volume lembut)
     const bgAudio = document.getElementById('bg-audio');
     const bgAudioToggle = document.getElementById('bg-audio-toggle');
     const bgAudioLabel = document.getElementById('bg-audio-label');
     let fadeFrameId = null;
+    let userManuallyPaused = false;
 
     function updateAudioUI(isPlaying) {
       if (!bgAudioToggle || !bgAudioLabel) return;
@@ -1310,20 +1311,58 @@
       fadeFrameId = requestAnimationFrame(step);
     }
 
+    async function startBackgroundAudio() {
+      if (!bgAudio || !bgAudio.paused) return true;
+      try {
+        await bgAudio.play();
+        fadeAudioIn();
+        updateAudioUI(true);
+        removeAutoplayListeners();
+        return true;
+      } catch {
+        updateAudioUI(false);
+        return false;
+      }
+    }
+
+    function handleFirstInteraction(e) {
+      if (userManuallyPaused) {
+        removeAutoplayListeners();
+        return;
+      }
+      // Jangan bentrok dengan tombol Play/Pause sendiri atau tombol video YouTube
+      if (e.target instanceof Element && (e.target.closest('#bg-audio-toggle') || e.target.closest('.video-play-trigger'))) {
+        return;
+      }
+      startBackgroundAudio();
+    }
+
+    function removeAutoplayListeners() {
+      window.removeEventListener('click', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    }
+
     bgAudioToggle?.addEventListener('click', async () => {
       if (!bgAudio) return;
       if (bgAudio.paused) {
-        try {
-          await bgAudio.play();
-          fadeAudioIn();
-          updateAudioUI(true);
-        } catch {
-          updateAudioUI(false);
-        }
+        userManuallyPaused = false;
+        await startBackgroundAudio();
       } else {
+        userManuallyPaused = true;
+        removeAutoplayListeners();
         pauseBackgroundAudio();
       }
     });
+
+    // Coba putar otomatis saat halaman dibuka; jika diblokir browser, putar saat interaksi pertama
+    if (bgAudio) {
+      startBackgroundAudio().then((started) => {
+        if (!started && !userManuallyPaused) {
+          window.addEventListener('click', handleFirstInteraction, { passive: true });
+          window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+        }
+      });
+    }
   </script>
 </body>
 </html>
