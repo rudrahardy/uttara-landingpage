@@ -89,24 +89,22 @@
     }
 
     /* =========================================================================
-       HERO: Duotone Indigo Film Aesthetic + Analog Grain + Terracotta Accent
+       HERO: Vintage Paper + Halftone Artwork (BACKGROUND1.jpg) + Terracotta Accent
        ========================================================================= */
-    .hero-duotone {
+    .hero-backdrop {
       position: relative;
-      background:
-        radial-gradient(ellipse 85% 65% at 50% 28%, rgba(89, 134, 166, 0.45) 0%, transparent 70%),
-        linear-gradient(180deg, #335571 0%, #244159 52%, #193044 100%);
+      background-color: #EFE5D2;
     }
 
-    /* Analog film grain overlay */
-    .film-grain {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.16;
-      mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
+    /* Scrim lembut agar teks tetap kontras tinggi di desktop & mobile tanpa menutupi karya seni */
+    .hero-scrim-desktop {
+      background: linear-gradient(
+        90deg,
+        rgba(243, 233, 214, 0.94) 0%,
+        rgba(243, 233, 214, 0.78) 38%,
+        rgba(243, 233, 214, 0.14) 64%,
+        rgba(243, 233, 214, 0) 100%
+      );
     }
 
     /* Paper-textured burnt-orange trapezoid behind hero CTA (ala Hollow Coves) */
@@ -115,16 +113,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 38px;
+      padding: 18px 34px;
     }
 
     .hero-trapezoid::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, #DC7450 0%, #C75D3B 100%);
+      background: linear-gradient(135deg, #DC4819 0%, #D46B48 100%);
       clip-path: polygon(8% 4%, 94% 0%, 100% 92%, 0% 100%);
-      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 26px -10px rgba(16, 41, 64, 0.28);
       z-index: 0;
     }
 
@@ -374,125 +372,122 @@
 
   <main>
     <!-- =======================================================================
-         2. HERO SECTION (#intro): Duotone Atmospheric Backdrop + CTA + Social Bar
+         2. HERO SECTION (#intro): BACKGROUND1.jpg + Left Editorial Stack + Social Bar
          ======================================================================= -->
     <section
       id="intro"
-      class="hero-duotone relative flex min-h-[620px] flex-col items-center justify-between overflow-hidden px-6 pt-20 pb-8 text-center text-white sm:min-h-[680px] sm:pt-24"
+      class="hero-backdrop relative flex min-h-[620px] flex-col justify-between overflow-hidden px-6 pt-20 pb-8 text-center text-[#102940] sm:min-h-[680px] sm:pt-24 md:text-left"
     >
-      <!--
-        GANTI FOTO HERO DI SINI:
-        Jika ingin memakai foto asli band/pemandangan (misal: hero.jpg di folder yang sama),
-        aktifkan tag <img> di bawah ini dengan filter duotone biru-indigo:
+      <!-- Gambar Latar Utama (BACKGROUND1.jpg) -->
+      <img
+        src="BACKGROUND1.jpg"
+        alt="UTTARA Band Artwork"
+        fetchpriority="high"
+        decoding="async"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[74%_24%] md:object-right"
+      />
 
-        <img
-          src="hero.jpg"
-          alt="UTTARA"
-          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 mix-blend-luminosity grayscale contrast-110"
-        />
-      -->
-
-      <!-- Lapisan ilustrasi pegunungan & bukit pesisir berkabut (placeholder visual default) -->
-      <svg
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] w-full opacity-35"
-        viewBox="0 0 1440 480"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
+      <!-- Veil lembut khusus mobile agar teks tetap tajam & mudah dibaca -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F4EAD8]/80 via-[#F4EAD8]/72 to-[#F4EAD8]/90 md:hidden"
         aria-hidden="true"
-      >
-        <path d="M0 320 C240 210 420 280 680 220 C940 160 1160 260 1440 190 L1440 480 L0 480 Z" fill="#182D3F" />
-        <path d="M0 365 C300 300 540 390 860 315 C1120 255 1290 330 1440 295 L1440 480 L0 480 Z" fill="#122332" opacity="0.85" />
-        <path d="M0 415 C360 370 680 435 1040 385 C1240 360 1350 395 1440 380 L1440 480 L0 480 Z" fill="#0E1B27" opacity="0.9" />
-      </svg>
+      ></div>
 
-      <!-- Tekstur film grain analog -->
-      <div class="film-grain" aria-hidden="true"></div>
+      <!-- Scrim halus sisi kiri di desktop -->
+      <div
+        class="hero-scrim-desktop pointer-events-none absolute inset-0 hidden md:block"
+        aria-hidden="true"
+      ></div>
 
-      <!-- Spacer atas agar konten utama benar-benar di tengah secara visual -->
+      <!-- Spacer atas -->
       <div class="hidden sm:block" aria-hidden="true"></div>
 
-      <!-- Konten Tengah Hero -->
-      <div class="hero-fade relative z-10 flex flex-col items-center">
-        <!-- Wordmark Band Serif -->
-        <p class="font-serif text-3xl font-normal uppercase tracking-[0.36em] text-white pl-[0.36em] sm:text-5xl">
-          UTTARA
-        </p>
+      <!-- Konten Utama Hero (di sisi kiri pada desktop agar potret di kanan terlihat utuh) -->
+      <div class="hero-fade relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center md:items-start md:px-4">
+        <div class="flex max-w-md flex-col items-center md:items-start">
+          <!-- Wordmark Band Serif -->
+          <p class="font-serif text-4xl font-semibold uppercase tracking-[0.34em] text-[#102940] pl-[0.34em] md:pl-0 sm:text-5xl">
+            UTTARA
+          </p>
 
-        <!-- GANTI JUDUL RILISAN TERBARU DI BAWAH INI -->
-        <h1 class="mt-7 font-display text-sm font-normal uppercase leading-7 tracking-[0.32em] text-white/95 sm:text-base sm:leading-8">
-          <span class="block">NEW ALBUM</span>
-          <span class="block font-bold italic tracking-[0.26em]">DI BALIK KABUT</span>
-          <span class="block">OUT NOW</span>
-        </h1>
+          <!-- GANTI JUDUL RILISAN TERBARU DI BAWAH INI -->
+          <h1 class="mt-6 font-display text-sm font-normal uppercase leading-7 tracking-[0.32em] text-[#102940]/90 sm:text-base sm:leading-8">
+            <span class="block">NEW ALBUM</span>
+            <span class="block font-bold italic tracking-[0.26em] text-[#102940]">DI BALIK KABUT</span>
+            <span class="block">OUT NOW</span>
+          </h1>
 
-        <!-- Burnt-Orange Trapezoid + Tombol Solid Dark "LISTEN NOW" -->
-        <div class="hero-trapezoid mt-8">
-          <!-- GANTI LINK LISTEN NOW: bisa diarahkan ke #featured atau langsung ke link Spotify/Smartlink -->
-          <a
-            href="#featured"
-            class="relative z-10 inline-flex items-center justify-center rounded-[3px] bg-ink px-8 py-3 text-xs font-medium uppercase tracking-[0.24em] text-white transition-transform duration-150 hover:bg-[#343A40] active:scale-[0.97]"
-          >
-            Listen Now
-          </a>
+          <!-- Burnt-Orange Trapezoid + Tombol Solid Navy/Ink "LISTEN NOW" -->
+          <div class="hero-trapezoid mt-8">
+            <!-- GANTI LINK LISTEN NOW: bisa diarahkan ke #featured atau langsung ke link Spotify/Smartlink -->
+            <a
+              href="#featured"
+              class="relative z-10 inline-flex items-center justify-center rounded-[3px] bg-[#102940] px-8 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#FAF7F2] transition-transform duration-150 hover:bg-[#193B5A] active:scale-[0.97]"
+            >
+              Listen Now
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- Bottom Social Icons Bar (#social-nav) -->
-      <nav id="social-nav" class="relative z-10 mt-12 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4" aria-label="Tautan Media Sosial dan Streaming">
-        <!-- GANTI SEMUA LINK SOSIAL MEDIA DI BAWAH INI -->
-        <a
-          href="https://instagram.com/GANTI_USERNAME_UTTARA"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram UTTARA"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/60 text-white/90 transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink"
-        >
-          <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
-        </a>
-        <a
-          href="https://tiktok.com/@GANTI_USERNAME_UTTARA"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="TikTok UTTARA"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/60 text-white/90 transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink"
-        >
-          <i class="fa-brands fa-tiktok text-xs" aria-hidden="true"></i>
-        </a>
-        <a
-          href="https://open.spotify.com/artist/GANTI_ID_ARTIS_UTTARA"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Spotify UTTARA"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/60 text-white/90 transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink"
-        >
-          <i class="fa-brands fa-spotify text-sm" aria-hidden="true"></i>
-        </a>
-        <a
-          href="https://music.apple.com/artist/GANTI_ID_APPLE_UTTARA"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Apple Music UTTARA"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/60 text-white/90 transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink"
-        >
-          <i class="fa-brands fa-apple text-sm" aria-hidden="true"></i>
-        </a>
-        <a
-          href="https://youtube.com/@GANTI_CHANNEL_UTTARA"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="YouTube UTTARA"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/60 text-white/90 transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink"
-        >
-          <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
-        </a>
-        <a
-          href="mailto:booking@uttaramusic.com"
-          aria-label="Email UTTARA"
-          class="flex h-9 w-9 items-center justify-center rounded-full border border-white/60 text-white/90 transition-colors duration-150 hover:border-white hover:bg-white hover:text-ink"
-        >
-          <i class="fa-regular fa-envelope text-xs" aria-hidden="true"></i>
-        </a>
-      </nav>
+      <div class="relative z-10 mx-auto mt-12 w-full max-w-6xl md:px-4">
+        <nav id="social-nav" class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 md:justify-start" aria-label="Tautan Media Sosial dan Streaming">
+          <!-- GANTI SEMUA LINK SOSIAL MEDIA DI BAWAH INI -->
+          <a
+            href="https://instagram.com/GANTI_USERNAME_UTTARA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram UTTARA"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#102940]/45 bg-[#F4EAD8]/45 text-[#102940] backdrop-blur-sm transition-colors duration-150 hover:border-[#102940] hover:bg-[#102940] hover:text-[#FAF7F2]"
+          >
+            <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://tiktok.com/@GANTI_USERNAME_UTTARA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok UTTARA"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#102940]/45 bg-[#F4EAD8]/45 text-[#102940] backdrop-blur-sm transition-colors duration-150 hover:border-[#102940] hover:bg-[#102940] hover:text-[#FAF7F2]"
+          >
+            <i class="fa-brands fa-tiktok text-xs" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://open.spotify.com/artist/GANTI_ID_ARTIS_UTTARA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Spotify UTTARA"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#102940]/45 bg-[#F4EAD8]/45 text-[#102940] backdrop-blur-sm transition-colors duration-150 hover:border-[#102940] hover:bg-[#102940] hover:text-[#FAF7F2]"
+          >
+            <i class="fa-brands fa-spotify text-sm" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://music.apple.com/artist/GANTI_ID_APPLE_UTTARA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Apple Music UTTARA"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#102940]/45 bg-[#F4EAD8]/45 text-[#102940] backdrop-blur-sm transition-colors duration-150 hover:border-[#102940] hover:bg-[#102940] hover:text-[#FAF7F2]"
+          >
+            <i class="fa-brands fa-apple text-sm" aria-hidden="true"></i>
+          </a>
+          <a
+            href="https://youtube.com/@GANTI_CHANNEL_UTTARA"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube UTTARA"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#102940]/45 bg-[#F4EAD8]/45 text-[#102940] backdrop-blur-sm transition-colors duration-150 hover:border-[#102940] hover:bg-[#102940] hover:text-[#FAF7F2]"
+          >
+            <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
+          </a>
+          <a
+            href="mailto:booking@uttaramusic.com"
+            aria-label="Email UTTARA"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-[#102940]/45 bg-[#F4EAD8]/45 text-[#102940] backdrop-blur-sm transition-colors duration-150 hover:border-[#102940] hover:bg-[#102940] hover:text-[#FAF7F2]"
+          >
+            <i class="fa-regular fa-envelope text-xs" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </div>
     </section>
 
     <!-- =======================================================================
