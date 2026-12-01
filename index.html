@@ -294,6 +294,44 @@
         to { opacity: 1; transform: translateY(0); }
       }
     }
+
+    /* =========================================================================
+       FLOATING BACKSOUND PLAYER (Equalizer Bars via compositor transform)
+       ========================================================================= */
+    .eq-bar {
+      display: inline-block;
+      width: 2px;
+      height: 12px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transform-origin: bottom;
+      transform: scaleY(0.45);
+      transition: transform 200ms ease-out;
+    }
+
+    .eq-bar:nth-child(2) {
+      transform: scaleY(0.8);
+    }
+
+    .eq-bar:nth-child(3) {
+      transform: scaleY(0.55);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #bg-audio-toggle[data-playing="true"] .eq-bar {
+        animation: eqPulse 900ms ease-in-out infinite alternate;
+      }
+      #bg-audio-toggle[data-playing="true"] .eq-bar:nth-child(2) {
+        animation-delay: 220ms;
+      }
+      #bg-audio-toggle[data-playing="true"] .eq-bar:nth-child(3) {
+        animation-delay: 440ms;
+      }
+      @keyframes eqPulse {
+        from { transform: scaleY(0.3); }
+        to { transform: scaleY(1); }
+      }
+    }
   </style>
 </head>
 <body class="bg-white text-ink">
@@ -1040,6 +1078,31 @@
     </div>
   </dialog>
 
+  <!-- =========================================================================
+       10. FLOATING BACKSOUND PLAYER (Loop Pelan.mp3 detik 2–10 terkompresi)
+       ========================================================================= -->
+  <audio id="bg-audio" loop preload="metadata">
+    <source src="pelan-loop.webm" type="audio/webm; codecs=opus" />
+    <source src="pelan-loop.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
+    <button
+      id="bg-audio-toggle"
+      type="button"
+      data-playing="false"
+      aria-label="Putar musik latar UTTARA"
+      class="flex h-11 cursor-pointer items-center gap-2.5 rounded-full border border-[#FAF7F2]/25 bg-[#102940]/90 px-4 text-xs tracking-[0.16em] text-[#FAF7F2] uppercase shadow-[0_10px_28px_-8px_rgba(16,41,64,0.45)] backdrop-blur-md transition-transform duration-150 hover:bg-[#163857] active:scale-[0.97]"
+    >
+      <span class="flex h-3 items-end gap-[2.5px] text-[#E07A5F]" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+      <span id="bg-audio-label">Play Sound</span>
+    </button>
+  </div>
+
   <!-- Conditional Invokers Polyfill (hanya dimuat jika browser belum mendukung commandfor) -->
   <script type="module">
     if (!('commandForElement' in HTMLButtonElement.prototype)) {
@@ -1192,6 +1255,7 @@
           iframe.className = 'absolute inset-0 h-full w-full border-0';
           slide.innerHTML = '';
           slide.appendChild(iframe);
+          pauseBackgroundAudio?.();
         });
       });
     }
@@ -1209,6 +1273,56 @@
         newsletterFeedback.removeAttribute('hidden');
       }
       newsletterForm.reset();
+    });
+
+    // 4. Floating Backsound Player (Fade-in volume lembut)
+    const bgAudio = document.getElementById('bg-audio');
+    const bgAudioToggle = document.getElementById('bg-audio-toggle');
+    const bgAudioLabel = document.getElementById('bg-audio-label');
+    let fadeFrameId = null;
+
+    function updateAudioUI(isPlaying) {
+      if (!bgAudioToggle || !bgAudioLabel) return;
+      bgAudioToggle.dataset.playing = String(isPlaying);
+      bgAudioToggle.setAttribute('aria-label', isPlaying ? 'Jeda musik latar UTTARA' : 'Putar musik latar UTTARA');
+      bgAudioLabel.textContent = isPlaying ? 'Playing' : 'Play Sound';
+    }
+
+    function pauseBackgroundAudio() {
+      if (!bgAudio || bgAudio.paused) return;
+      if (fadeFrameId) cancelAnimationFrame(fadeFrameId);
+      bgAudio.pause();
+      updateAudioUI(false);
+    }
+
+    function fadeAudioIn(targetVolume = 0.55, durationMs = 600) {
+      if (!bgAudio) return;
+      if (fadeFrameId) cancelAnimationFrame(fadeFrameId);
+      bgAudio.volume = 0;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - start) / durationMs);
+        bgAudio.volume = targetVolume * progress;
+        if (progress < 1 && !bgAudio.paused) {
+          fadeFrameId = requestAnimationFrame(step);
+        }
+      };
+      fadeFrameId = requestAnimationFrame(step);
+    }
+
+    bgAudioToggle?.addEventListener('click', async () => {
+      if (!bgAudio) return;
+      if (bgAudio.paused) {
+        try {
+          await bgAudio.play();
+          fadeAudioIn();
+          updateAudioUI(true);
+        } catch {
+          updateAudioUI(false);
+        }
+      } else {
+        pauseBackgroundAudio();
+      }
     });
   </script>
 </body>
